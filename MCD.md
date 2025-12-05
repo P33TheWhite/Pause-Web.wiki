@@ -1,5 +1,62 @@
 # MCD - Pause-Web
 
+```mermaid
+classDiagram
+    class Utilisateur {
+        +Long id
+        +String email
+        +String nom
+        +String prenom
+        +String classe
+        +boolean estCotisant
+        +boolean vip
+        +boolean estStaffeur
+        +Integer points
+        +Double soldeReduction
+    }
+
+    class Evenement {
+        +Long id
+        +String titre
+        +String description
+        +LocalDate date
+        +LocalTime heureDebut
+        +Double prixCotisant
+        +Double prixNonCotisant
+        +Integer nbPlacesMax
+    }
+
+    class Inscription {
+        +Long id
+        +boolean aPaye
+        +boolean enAttente
+        +boolean estStaff
+        +LocalDateTime dateInscription
+    }
+
+    class TypeEvenement {
+        +Long id
+        +String libelle
+    }
+
+    class Photo {
+        +Long id
+        +String url
+        +String titre
+    }
+
+    class InfoBureau {
+        +Long id
+        +String poste
+        +String bio
+    }
+
+    Utilisateur "1" -- "1" InfoBureau : possède
+    Utilisateur "1" -- "*" Inscription : effectue
+    Evenement "1" -- "*" Inscription : concerne
+    Evenement "1" -- "*" Photo : contient
+    Evenement "*" -- "*" TypeEvenement : catégorisé par
+
 ## Diagramme Entités
 
 ### Utilisateur
